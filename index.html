@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Ratio AI | Staffing ratio answers for North Carolina and Arizona child care centers</title>
+<meta name="description" content="Ask a staffing ratio question in plain words. In Ratio AI does the math and cites the North Carolina or Arizona rule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='20' r='14' fill='%23FA7256'/%3E%3Ccircle cx='12' cy='50' r='8' fill='%234CB763'/%3E%3Ccircle cx='32' cy='50' r='8' fill='%234CB763'/%3E%3Ccircle cx='52' cy='50' r='8' fill='%234CB763'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1e293b;
+    --slate: #64748b;
+    --sky: #4fb6e7;
+    --coral: #fa7256;
+    --green: #4cb763;
+    --green-dark: #2f8f4e;
+    --yellow: #ffd147;
+    --wash: #f7f9fc;
+    --line: #e2e8f0;
+    --sky-tint: #e6f1fa;
+    --coral-tint: #fde7e1;
+    --green-tint: #eaf7ee;
+    --white: #ffffff;
+    --head: "Arial Rounded MT Bold", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --logo: "Chewy", "Arial Rounded MT Bold", "Nunito", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  a { color: inherit; }
+  abbr { text-decoration: none; }
+
+  :focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    width: min(1160px, 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  /* Header with the logo */
+  .topbar { border-bottom: 1px solid var(--line); }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .logo svg { width: 2.6rem; height: auto; flex: none; }
+  .logo span {
+    font-family: var(--logo);
+    font-size: 1.9rem;
+    line-height: 1;
+    color: var(--sky);
+    letter-spacing: 0.01em;
+  }
+  .states {
+    display: flex;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .states li {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: var(--sky-tint);
+    white-space: nowrap;
+  }
+  .states .long { display: none; }
+  @media (min-width: 560px) {
+    .states .long { display: inline; }
+    .states .short { display: none; }
+  }
+
+  /* Shared heading style, taken from the deck titles */
+  h1, .title {
+    font-family: var(--head);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1.08;
+    margin: 0;
+  }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.25rem); margin-bottom: 1rem; max-width: 14ch; }
+  .title { font-size: clamp(1.5rem, 3.4vw, 2.125rem); margin-bottom: 1.5rem; max-width: 36ch; }
+
+  /* Hero and chat */
+  .hero { padding-block: 2.25rem 3rem; }
+  .hero-grid { display: grid; gap: 2rem; }
+  .lede {
+    font-size: 1.1875rem;
+    max-width: 36ch;
+    margin: 0 0 1.5rem;
+  }
+  .jump {
+    display: inline-block;
+    margin: 0 0 1.75rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 999px;
+    background: var(--coral);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  /* Headcount picture: coral is a teacher, small dots are children, as in the logo */
+  .count {
+    background: var(--wash);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 1.1rem 1.2rem 1rem;
+    max-width: 33rem;
+  }
+  .count p { margin: 0; }
+  .count-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+  .kid {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .kid.two { background: var(--green); }
+  .kid.three { background: var(--sky); }
+  .staff-pair { display: inline-flex; gap: 0.45rem; flex: none; margin-left: 0.3rem; }
+  .staff {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--coral);
+    flex: none;
+  }
+  .staff.added {
+    background: transparent;
+    border: 3px dashed var(--coral);
+  }
+  .count-says {
+    font-weight: 700;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    margin-bottom: 0.35rem !important;
+  }
+  .count-why { font-size: 0.9375rem; color: var(--ink); }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin: 0.85rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+  .key li { display: flex; align-items: center; gap: 0.35rem; }
+  .key .kid, .key .staff { width: 0.8rem; height: 0.8rem; }
+  .key .staff.added { border-width: 2px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .count-row > * {
+      animation: pop 0.35s cubic-bezier(.2, 1.4, .4, 1) both;
+      animation-delay: calc(var(--i) * 55ms + 250ms);
+    }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  }
+
+  .chat {
+    scroll-margin-top: 1rem;
+    background: var(--green-tint);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .chat h2 {
+    margin: 0;
+    padding: 0.8rem 1.1rem;
+    background: var(--green-dark);
+    color: var(--white);
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    text-align: center;
+  }
+  .chat iframe {
+    display: block;
+    width: 100%;
+    height: min(72vh, 700px);
+    min-height: 520px;
+    border: 0;
+    background: var(--white);
+  }
+  .chat p {
+    margin: 0;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  /* Why it matters: the deck's opening slide */
+  .why { background: var(--wash); padding-block: 3rem; }
+  .why-grid { display: grid; gap: 2rem; }
+  .dots {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.125rem;
+    max-width: 38ch;
+  }
+  .dots li {
+    position: relative;
+    padding-left: 1.2rem;
+    margin-bottom: 0.7rem;
+  }
+  .dots li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 1rem;
+  }
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    padding-bottom: 0.6rem;
+  }
+  th, td { padding: 0.8rem 0.9rem; text-align: left; }
+  thead th {
+    background: var(--sky-tint);
+    border-bottom: 2px solid var(--ink);
+    font-weight: 700;
+  }
+  tbody td { border-bottom: 1px solid var(--line); }
+  th:last-child, td:last-child { text-align: center; width: 9rem; }
+  tr.step td { background: var(--coral-tint); font-weight: 700; }
+
+  .same {
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .same p { margin: 0; font-weight: 700; }
+  .answers { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; max-width: 34rem; }
+  .answers div {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+  }
+  .answers strong { display: block; font-size: 1.5rem; line-height: 1.2; }
+  .answers span { font-size: 0.9375rem; color: var(--slate); }
+
+  /* Tell it three things */
+  .tell { padding-block: 3rem; }
+  .tell-list {
+    display: grid;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tell-list li { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.75rem; align-items: center; align-content: start; }
+  .tell-list i {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+  .tell-list li:nth-child(2) i { background: var(--green); }
+  .tell-list li:nth-child(3) i { background: var(--yellow); }
+  .tell-list strong { font-size: 1.1875rem; }
+  .tell-list span { grid-column: 2; }
+  .example { margin: 1.75rem 0 0; max-width: 62ch; }
+  .example q { quotes: none; font-weight: 700; }
+
+  /* Scope: styled like the deck's comparison table */
+  .scope { background: var(--wash); padding-block: 3rem; }
+  .scope-grid { display: grid; gap: 1rem; }
+  .col { background: var(--white); border: 1px solid var(--line); }
+  .col h3 {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background: var(--sky-tint);
+    border-bottom: 2px solid var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .col.ours { background: var(--green-tint); }
+  .col.ours h3 { background: var(--green-dark); color: var(--white); font-size: 1.1875rem; }
+  .col ul { margin: 0; padding: 0.9rem 1rem 1rem; list-style: none; }
+  .col li { position: relative; padding-left: 1.1rem; margin-bottom: 0.45rem; }
+  .col li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 0.36rem;
+    height: 0.36rem;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+
+  footer {
+    background: var(--ink);
+    color: var(--white);
+    padding-block: 1.75rem 2.25rem;
+    font-size: 0.9375rem;
+  }
+  footer p { max-width: 74ch; margin: 0 0 0.6rem; }
+  footer p:last-child { margin-bottom: 0; }
+
+  @media (min-width: 900px) {
+    .jump { display: none; }
+    .hero { padding-block: 3rem 4rem; }
+    .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3.5rem; align-items: start; }
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+    .tell-list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .scope-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="In Ratio AI">
+      <svg viewBox="0 0 64 60" aria-hidden="true">
+        <circle cx="32" cy="16" r="14" fill="#FA7256"/>
+        <circle cx="11" cy="48" r="9" fill="#4CB763"/>
+        <circle cx="32" cy="48" r="9" fill="#4CB763"/>
+        <circle cx="53" cy="48" r="9" fill="#4CB763"/>
+      </svg>
+      <span>In Ratio AI</span>
+    </a>
+    <ul class="states" aria-label="States covered">
+      <li><span class="long">North Carolina</span><abbr class="short" title="North Carolina">NC</abbr></li>
+      <li><span class="long">Arizona</span><abbr class="short" title="Arizona">AZ</abbr></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div>
+        <h1>Count the room. Check the ratio.</h1>
+        <p class="lede">Ask a staffing question in plain words. In Ratio AI does the math in code and cites the North Carolina or Arizona rule.</p>
+        <a class="jump" href="#ask">Ask a question</a>
+
+        <div class="count" role="img" aria-label="Example: 7 two-year-olds and 5 three-year-olds in North Carolina with 1 teacher. The group needs 2 teachers.">
+          <div class="count-row" aria-hidden="true">
+            <span class="kid two" style="--i:0"></span>
+            <span class="kid two" style="--i:1"></span>
+            <span class="kid two" style="--i:2"></span>
+            <span class="kid two" style="--i:3"></span>
+            <span class="kid two" style="--i:4"></span>
+            <span class="kid two" style="--i:5"></span>
+            <span class="kid two" style="--i:6"></span>
+            <span class="kid three" style="--i:7"></span>
+            <span class="kid three" style="--i:8"></span>
+            <span class="kid three" style="--i:9"></span>
+            <span class="kid three" style="--i:10"></span>
+            <span class="kid three" style="--i:11"></span>
+            <span class="staff-pair" style="--i:14">
+              <span class="staff"></span>
+              <span class="staff added"></span>
+            </span>
+          </div>
+          <p class="count-says">At 4:30: 7 twos and 5 threes left, one teacher. You need two.</p>
+          <p class="count-why">In North Carolina a mixed group is staffed at the youngest child's ratio. Twelve children at 1:10 takes 2 teachers. Rule: 10A NCAC 09 .0713(a).</p>
+          <ul class="key" aria-hidden="true">
+            <li><span class="kid two"></span>Two-year-old</li>
+            <li><span class="kid three"></span>Three-year-old</li>
+            <li><span class="staff"></span>Teacher in the room</li>
+            <li><span class="staff added"></span>Teacher needed</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="chat" id="ask">
+        <h2>Ask In Ratio AI</h2>
+        <iframe
+          src="https://udify.app/chatbot/Nz8eFlCWIvbDvX81"
+          title="In Ratio AI chat"
+          allow="microphone; clipboard-write"
+          loading="lazy"></iframe>
+        <p><a href="https://udify.app/chat/Nz8eFlCWIvbDvX81" target="_blank" rel="noopener">Open the chat full screen</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <h2 class="title">One child over the line costs a full teacher.</h2>
+      <div class="why-grid">
+        <div>
+          <ul class="dots">
+            <li>Licensing rules are dense, differ by state, and change.</li>
+            <li>Guess wrong: a violation.</li>
+            <li>Play safe: an idle teacher or a lost enrollment.</li>
+          </ul>
+          <div class="same">
+            <p>Same question, two answers: how many teachers for 9 two-year-olds?</p>
+            <div class="answers">
+              <div><strong>1</strong><span>North Carolina, ratio 1:10</span></div>
+              <div><strong>2</strong><span>Arizona, ratio 1:8</span></div>
+            </div>
+          </div>
+        </div>
+        <table>
+          <caption>North Carolina two-year-old room (ratio 1:10, max group 20)</caption>
+          <thead>
+            <tr><th scope="col">Children in room</th><th scope="col">Teachers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>8 to 10</td><td>1</td></tr>
+            <tr class="step"><td>11 to 13</td><td>2</td></tr>
+            <tr><td>18 to 20</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tell">
+    <div class="wrap">
+      <h2 class="title">Tell it three things.</h2>
+      <ul class="tell-list">
+        <li>
+          <i aria-hidden="true"></i><strong>Your state</strong>
+          <span>North Carolina or Arizona. If you leave it out, it will ask.</span>
+        </li>
+        <li>
+          <i aria-hidden="true"></i><strong>Children by age</strong>
+          <span>How many of each age are in the room right now, or enrolled if you are asking about open seats.</span>
+        </li>
+        <li>
+          <i aria-hidden="true"></i><strong>Staff with them</strong>
+          <span>How many teachers are with the group. "I am alone" counts as one.</span>
+        </li>
+      </ul>
+      <p class="example">For example: <q>North Carolina. I have 9 two-year-olds and 2 teachers. How many more can this room take?</q></p>
+    </div>
+  </section>
+
+  <section class="scope">
+    <div class="wrap">
+      <h2 class="title">What it does, and what stays with you.</h2>
+      <div class="scope-grid">
+        <div class="col ours">
+          <h3>In Ratio AI</h3>
+          <ul>
+            <li>Answers only from the loaded state rules</li>
+            <li>Cites the rule</li>
+            <li>Does the math in code</li>
+            <li>Asks which state when it is not given</li>
+            <li>Refuses workarounds and sends you to a human</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h3>Stays with you</h3>
+          <ul>
+            <li>Licensed capacity and room square footage, which may be lower than the ratio allows</li>
+            <li>States other than North Carolina and Arizona</li>
+            <li>HR, pay, and anything outside licensing and staffing rules</li>
+            <li>The operating decision. It gives the legal minimum.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>In Ratio AI is a decision aid, not legal advice. Ratios must be met at all times. If an answer surprises you, or you are out of ratio right now, contact your district leader or state licensing consultant.</p>
+    <p>Rule sources: 10A NCAC 09 .0713 and G.S. 110-91(7) for North Carolina. A.A.C. R9-5-404 for Arizona.</p>
+  </div>
+</footer>
+
+</body>
+</html>
